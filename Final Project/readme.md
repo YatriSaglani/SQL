@@ -45,17 +45,7 @@ The project uses five related tables: **Department, Student, Course, Instructor,
 
 ## 📚 Tables
 
-### 1. Department Table
-
-Stores department information, including department ID and department name.
-
-**Columns:**
-* `DepartmentID` – Primary key.
-* `DepartmentName` – Name of the department.
-
-![Department Output](department.png)
-
-### 2. Student Table
+### 1. Student Table
 
 Stores student information, including student ID, first name, last name, email, birth date, and enrollment date.
 
@@ -69,7 +59,7 @@ Stores student information, including student ID, first name, last name, email, 
 
 ![Student Output](student.png)
 
-### 3. Course Table
+### 2. Course Table
 
 Stores course information, including course ID, course name, department ID, and credit value.
 
@@ -81,7 +71,7 @@ Stores course information, including course ID, course name, department ID, and 
 
 ![Course Output](course.png)
 
-### 4. Instructor Table
+### 3. Instructor Table
 
 Stores instructor information, including instructor ID, first name, last name, email, and department ID.
 
@@ -95,7 +85,7 @@ Stores instructor information, including instructor ID, first name, last name, e
 
 ![Instructor Output](instructore.png)
 
-### 5. Enrollment Table
+### 4. Enrollment Table
 
 Stores the relationship between students and courses, along with the enrollment date.
 
@@ -106,6 +96,16 @@ Stores the relationship between students and courses, along with the enrollment 
 * `EnrollmentDate` – Date of enrollment in the course.
 
 ![Enrollment Output](enrollment.png)
+
+### 5. Department Table
+
+Stores department information, including department ID and department name.
+
+**Columns:**
+* `DepartmentID` – Primary key.
+* `DepartmentName` – Name of the department.
+
+![Department Output](department.png)
 
 ---
 
