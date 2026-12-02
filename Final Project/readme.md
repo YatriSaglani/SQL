@@ -42,7 +42,6 @@ The project uses five related tables: **Department, Student, Course, Instructor,
 12. Calculate running totals and classify students using a `CASE` statement.
 
 ---
-
 ## 📚 Tables
 
 ### 1. Student Table
