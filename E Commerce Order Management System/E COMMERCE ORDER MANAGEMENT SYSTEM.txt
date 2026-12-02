@@ -1,0 +1,814 @@
+Enter password: ******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.46 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> CREATE DATABSE PRACTICAL_EXAM;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'DATABSE PRACTICAL_EXAM' at line 1
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| corporatedb        |
+| data_transformer   |
+| datadigger         |
+| final_project      |
+| information_schema |
+| mysql              |
+| performance_schema |
+| practice_db        |
+| product_db         |
+| sakila             |
+| students           |
+| sys                |
+| world              |
++--------------------+
+13 rows in set (0.11 sec)
+
+mysql> CREATE DATABASE EXAM;
+Query OK, 1 row affected (0.07 sec)
+
+mysql> USE EXAM;
+Database changed
+mysql> CREATE TABLE CATEGORIES (
+    -> CATEGORY_ID INT PRIMARY KEY AUTO INCREMENT,
+    -> CATEGORY_NAME VARCHAR(100) NOT NULL);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'AUTO INCREMENT,
+CATEGORY_NAME VARCHAR(100) NOT NULL)' at line 2
+mysql> CREATE TABLE CATEGORIES (
+    -> CATEGORY_ID INT PRIMARY KEY AUTO_INCREMENT,
+    -> CATEGORY_NAME VARCHAR(100) NOT NULL);
+Query OK, 0 rows affected (0.11 sec)
+
+mysql> CREATE TABLE PRODUCTS(
+    -> PRODUCT_ID INT PRIMARY KEY AUTO_INCREMENT,
+    -> NAME VARCHAR(100) NOT NULL,
+    -> CATEGORY_ID INT,
+    -> PRICE DECIMAL(10,2),
+    -> STOCK_QUANTITY INT,
+    -> ADDED_DATE DATE,
+    -> FOREIGN KEY (CATEGORY_ID) REFERENCES CATEGORIES (CATEGORY_ID));
+Query OK, 0 rows affected (0.10 sec)
+
+mysql> CREATE TABLE CUSTOMERS(
+    -> CUSTOMER_ID INT PRIMARY KEY AUTO_INCREMENT,
+    -> NAME VARCHAR(100) NOT NULL,
+    -> EMAIL VARCHAR(100),
+    -> PHONE NUMBER VARCHAR(15),
+    -> ADDRESS TEXT,
+    -> REGISTRATION_DATE DATE);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'NUMBER VARCHAR(15),
+ADDRESS TEXT,
+REGISTRATION_DATE DATE)' at line 5
+mysql> CREATE TABLE CUSTOMERS(
+    -> CUSTOMER_ID INT PRIMARY KEY AUTO_INCREMENT,
+    -> NAME VARCHAR(100) NOT NULL,
+    -> EMAIL VARCHAR(100),
+    -> PHONENUMBER VARCHAR(15),
+    -> ADDRESS TEXT,
+    -> REGISTRATION_DATE DATE);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> CREATE TABLE ORDERS(
+    -> ORDER_ID INT PRIMARY KEY AUTO_INCREMENT,
+    -> CUSTOMER_ID INT,
+    -> ORDER_DATE DATE,
+    -> TOTAL_AMOUNT DECIMAL(10,2),
+    -> STATUS ENUM('PENDING','SHIPPED','DELIVERED','CANCELLED'),
+    -> FOREIGN KEY (CUSTOMER_ID) REFERENCES CUSTOMERS(CUSTOMER_ID));
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> CREATE TABLE ORDER_ITEMS(
+    -> ORDER_ITEM_ID INT PRIMARY KEY AUTO_INCREMENT,
+    -> ORDER_ID INT,
+    -> PRODUCT_ID INT,
+    -> QUANTITY INT,
+    -> SUBTOTAL DECIMAL(10,2),
+    -> FOREIGN KEY (ORDER_ID) REFERENCES ORDERS(ORDER_ID),
+    -> FOREIGN KEY(PRODUCT_ID) REFERENCES PRODUCTS(PRODUCT_ID));
+Query OK, 0 rows affected (0.14 sec)
+
+mysql> CREATE TABLE PAYMENTS(
+    -> PAYMENT_ID INT PRIMARY KEY AUTO_INCREMENT,
+    -> ORDER_ID INT,
+    -> PAYMENT_DATE DATE,
+    -> PAYMENT_METHOD ENUM('CREDIT CARD','PAYPAL','UPI'),
+    -> PAYMENT_STATUS ENUM('PAID','PENDING','FAILED'),
+    -> FOREIGN KEY (ORDER_ID) REFERENCES ORDERS(ORDER_ID));
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> CREATE TABLE SHIPPING(
+    -> SHIPPING_ID INT PRIMARY KEY AUTO_INCREMENT,
+    -> ORDER_ID INT,
+    -> SHIPPING_DATE DATE,
+    -> DELIVERY_DATE DATE,
+    -> SHIPPIPNG STATUS ENUM('DISPATCHED','IN TRANSIT','DELIVERED'),
+    -> FOREIGN KEY (ORDER_ID) REFERENCES ORDERS(ORDER_ID));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'STATUS ENUM('DISPATCHED','IN TRANSIT','DELIVERED'),
+FOREIGN KEY (ORDER_ID) REFER' at line 6
+mysql> CREATE TABLE SHIPPING(
+    -> SHIPPING_ID INT PRIMARY KEY AUTO_INCREMENT,
+    -> ORDER_ID INT,
+    -> SHIPPING_DATE DATE,
+    -> DELIVERY_DATE DATE,
+    -> SHIPPIPNG STATUS ENUM('DISPATCHED','IN TRANSIT','DELIVERED'),
+    -> FOREIGN KEY (ORDER_ID) REFERENCES ORDERS(ORDER_ID));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'STATUS ENUM('DISPATCHED','IN TRANSIT','DELIVERED'),
+FOREIGN KEY (ORDER_ID) REFER' at line 6
+mysql> CREATE TABLE SHIPPING(
+    -> SHIPPING_ID INT PRIMARY KEY AUTO_INCREMENT,
+    -> ORDER_ID INT,
+    -> SHIPPING_DATE DATE,
+    -> DELIVERY_DATE DATE,
+    -> SHIPPIPNG_STATUS ENUM('DISPATCHED','IN TRANSIT','DELIVERED'),
+    -> FOREIGN KEY (ORDER_ID) REFERENCES ORDERS(ORDER_ID));
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> SHOW TABLES;
++----------------+
+| Tables_in_exam |
++----------------+
+| categories     |
+| customers      |
+| order_items    |
+| orders         |
+| payments       |
+| products       |
+| shipping       |
++----------------+
+7 rows in set (0.03 sec)
+
+mysql> DESC CATEGORIES;
++---------------+--------------+------+-----+---------+----------------+
+| Field         | Type         | Null | Key | Default | Extra          |
++---------------+--------------+------+-----+---------+----------------+
+| CATEGORY_ID   | int          | NO   | PRI | NULL    | auto_increment |
+| CATEGORY_NAME | varchar(100) | NO   |     | NULL    |                |
++---------------+--------------+------+-----+---------+----------------+
+2 rows in set (0.02 sec)
+
+mysql> DESC CUSTOMERS;
++-------------------+--------------+------+-----+---------+----------------+
+| Field             | Type         | Null | Key | Default | Extra          |
++-------------------+--------------+------+-----+---------+----------------+
+| CUSTOMER_ID       | int          | NO   | PRI | NULL    | auto_increment |
+| NAME              | varchar(100) | NO   |     | NULL    |                |
+| EMAIL             | varchar(100) | YES  |     | NULL    |                |
+| PHONENUMBER       | varchar(15)  | YES  |     | NULL    |                |
+| ADDRESS           | text         | YES  |     | NULL    |                |
+| REGISTRATION_DATE | date         | YES  |     | NULL    |                |
++-------------------+--------------+------+-----+---------+----------------+
+6 rows in set (0.01 sec)
+
+mysql> DESC ORDER_ITEMS;
++---------------+---------------+------+-----+---------+----------------+
+| Field         | Type          | Null | Key | Default | Extra          |
++---------------+---------------+------+-----+---------+----------------+
+| ORDER_ITEM_ID | int           | NO   | PRI | NULL    | auto_increment |
+| ORDER_ID      | int           | YES  | MUL | NULL    |                |
+| PRODUCT_ID    | int           | YES  | MUL | NULL    |                |
+| QUANTITY      | int           | YES  |     | NULL    |                |
+| SUBTOTAL      | decimal(10,2) | YES  |     | NULL    |                |
++---------------+---------------+------+-----+---------+----------------+
+5 rows in set (0.01 sec)
+
+mysql> DESC ORDERS;
++--------------+---------------------------------------------------+------+-----+---------+----------------+
+| Field        | Type                                              | Null | Key | Default | Extra          |
++--------------+---------------------------------------------------+------+-----+---------+----------------+
+| ORDER_ID     | int                                               | NO   | PRI | NULL    | auto_increment |
+| CUSTOMER_ID  | int                                               | YES  | MUL | NULL    |                |
+| ORDER_DATE   | date                                              | YES  |     | NULL    |                |
+| TOTAL_AMOUNT | decimal(10,2)                                     | YES  |     | NULL    |                |
+| STATUS       | enum('PENDING','SHIPPED','DELIVERED','CANCELLED') | YES  |     | NULL    |                |
++--------------+---------------------------------------------------+------+-----+---------+----------------+
+5 rows in set (0.01 sec)
+
+mysql> DESC PAYMENTS;
++----------------+------------------------------------+------+-----+---------+----------------+
+| Field          | Type                               | Null | Key | Default | Extra          |
++----------------+------------------------------------+------+-----+---------+----------------+
+| PAYMENT_ID     | int                                | NO   | PRI | NULL    | auto_increment |
+| ORDER_ID       | int                                | YES  | MUL | NULL    |                |
+| PAYMENT_DATE   | date                               | YES  |     | NULL    |                |
+| PAYMENT_METHOD | enum('CREDIT CARD','PAYPAL','UPI') | YES  |     | NULL    |                |
+| PAYMENT_STATUS | enum('PAID','PENDING','FAILED')    | YES  |     | NULL    |                |
++----------------+------------------------------------+------+-----+---------+----------------+
+5 rows in set (0.00 sec)
+
+mysql> DESC PRODUCTS;
++----------------+---------------+------+-----+---------+----------------+
+| Field          | Type          | Null | Key | Default | Extra          |
++----------------+---------------+------+-----+---------+----------------+
+| PRODUCT_ID     | int           | NO   | PRI | NULL    | auto_increment |
+| NAME           | varchar(100)  | NO   |     | NULL    |                |
+| CATEGORY_ID    | int           | YES  | MUL | NULL    |                |
+| PRICE          | decimal(10,2) | YES  |     | NULL    |                |
+| STOCK_QUANTITY | int           | YES  |     | NULL    |                |
+| ADDED_DATE     | date          | YES  |     | NULL    |                |
++----------------+---------------+------+-----+---------+----------------+
+6 rows in set (0.05 sec)
+
+mysql> DESC SHIPPING;
++------------------+---------------------------------------------+------+-----+---------+----------------+
+| Field            | Type                                        | Null | Key | Default | Extra          |
++------------------+---------------------------------------------+------+-----+---------+----------------+
+| SHIPPING_ID      | int                                         | NO   | PRI | NULL    | auto_increment |
+| ORDER_ID         | int                                         | YES  | MUL | NULL    |                |
+| SHIPPING_DATE    | date                                        | YES  |     | NULL    |                |
+| DELIVERY_DATE    | date                                        | YES  |     | NULL    |                |
+| SHIPPIPNG_STATUS | enum('DISPATCHED','IN TRANSIT','DELIVERED') | YES  |     | NULL    |                |
++------------------+---------------------------------------------+------+-----+---------+----------------+
+5 rows in set (0.00 sec)
+
+mysql> INSERT INTO PRODUCTS VALUES
+    -> ('Laptop', 1, 55000, 20, '2026-01-10'),
+    -> ('T-Shirt', 2, 799, 50, '2026-02-15'),
+    -> ('Python Programming Book', 3, 599, 30, '2026-03-05'),
+    -> ('Washing Machine', 4, 25000, 10, '2026-04-12'),
+    -> ('Smart Watch', 1, 3500, 25, '2026-05-20');
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> INSERT INTO PRODUCTS VALUES
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> INSERT INTO CATEGORIES VALUES
+    -> ('Electronics'),
+    -> ('Electronics'),
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 3
+mysql> INSERT INTO CATEGORIES VALUES
+    -> ('Electronics'),
+    -> ('Books'),
+    -> ('Home Appliances'),
+    -> ('Accessories');
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> INSERT INTO CATEGORIES VALUES
+    -> ('Electronics'),
+    -> ('Books'),
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 3
+mysql> INSERT INTO CATEGORIES VALUES
+    -> ('Electronics'),
+    -> ('Clothing'),
+    -> ('Books'),
+    -> ('Home Appliances'),
+    -> ('Accessories');
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> INSERT INTO CATEGORIES (CATEGORY_NAME)VALUES
+    -> ('Electronics'),
+    -> ('Clothing'),
+    -> ('Books'),
+    -> ('Home Appliances'),
+    -> ('Accessories');
+Query OK, 5 rows affected (0.02 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO PRODUCTS (NAME, CATEGORY_ID, PRICE, STOCK_QUANTITY, ADDED_DATE) VALUES
+    -> ('Laptop', 1, 55000, 20, '2026-01-10'),
+    -> ('T-Shirt', 2, 799, 50, '2026-02-15'),
+    -> ('Python Programming Book', 3, 599, 30, '2026-03-05'),
+    -> ('Washing Machine', 4, 25000, 10, '2026-04-12'),
+    -> ('Smart Watch', 1, 3500, 25, '2026-05-20');
+Query OK, 5 rows affected (0.06 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM PRODUCTS;
++------------+-------------------------+-------------+----------+----------------+------------+
+| PRODUCT_ID | NAME                    | CATEGORY_ID | PRICE    | STOCK_QUANTITY | ADDED_DATE |
++------------+-------------------------+-------------+----------+----------------+------------+
+|          1 | Laptop                  |           1 | 55000.00 |             20 | 2026-01-10 |
+|          2 | T-Shirt                 |           2 |   799.00 |             50 | 2026-02-15 |
+|          3 | Python Programming Book |           3 |   599.00 |             30 | 2026-03-05 |
+|          4 | Washing Machine         |           4 | 25000.00 |             10 | 2026-04-12 |
+|          5 | Smart Watch             |           1 |  3500.00 |             25 | 2026-05-20 |
++------------+-------------------------+-------------+----------+----------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> INSERT INTO CUSTOMERS(NAME, EMAIL, PHONENUMBER, ADDRESS, REGISTRATION_DATE)VALUES
+    -> ('Rahul Sharma', 'rahul@gmail.com', '9876543210', 'Ahmedabad', '2023-05-10'),
+    -> ('Priya Patel', 'priya@gmail.com', '9876543211', 'Rajkot', '2024-02-15'),
+    -> ('Amit Shah', 'amit@gmail.com', '9876543212', 'Surat', '2022-08-20'),
+    -> ('Neha Mehta', 'neha@gmail.com', '9876543213', 'Vadodara', '2025-01-12'),
+    -> ('Karan Joshi', 'karan@gmail.com', '9876543214', 'Junagadh', '2026-03-18');
+Query OK, 5 rows affected (0.06 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM CUSTOMERS;
++-------------+--------------+-----------------+-------------+-----------+-------------------+
+| CUSTOMER_ID | NAME         | EMAIL           | PHONENUMBER | ADDRESS   | REGISTRATION_DATE |
++-------------+--------------+-----------------+-------------+-----------+-------------------+
+|           1 | Rahul Sharma | rahul@gmail.com | 9876543210  | Ahmedabad | 2023-05-10        |
+|           2 | Priya Patel  | priya@gmail.com | 9876543211  | Rajkot    | 2024-02-15        |
+|           3 | Amit Shah    | amit@gmail.com  | 9876543212  | Surat     | 2022-08-20        |
+|           4 | Neha Mehta   | neha@gmail.com  | 9876543213  | Vadodara  | 2025-01-12        |
+|           5 | Karan Joshi  | karan@gmail.com | 9876543214  | Junagadh  | 2026-03-18        |
++-------------+--------------+-----------------+-------------+-----------+-------------------+
+5 rows in set (0.00 sec)
+
+mysql> INSERT INTO ORDERS (CUSTOMER_ID, ORDER_DATE, TOTAL_AMOUNT, STATUS) VALUES
+    -> (1, '2026-11-20', 55000, 'DELIVERED'),
+    -> (1, '2026-11-22', 1598, 'SHIPPED'),
+    -> (1, '2026-11-25', 1797, 'PENDING'),
+    -> (1, '2026-09-20', 25000, 'CANCELLED'),
+    -> (2, '2026-11-28', 7000, 'DELIVERED');
+Query OK, 5 rows affected (0.02 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM ORDERS;
++----------+-------------+------------+--------------+-----------+
+| ORDER_ID | CUSTOMER_ID | ORDER_DATE | TOTAL_AMOUNT | STATUS    |
++----------+-------------+------------+--------------+-----------+
+|        1 |           1 | 2026-11-20 |     55000.00 | DELIVERED |
+|        2 |           1 | 2026-11-22 |      1598.00 | SHIPPED   |
+|        3 |           1 | 2026-11-25 |      1797.00 | PENDING   |
+|        4 |           1 | 2026-09-20 |     25000.00 | CANCELLED |
+|        5 |           2 | 2026-11-28 |      7000.00 | DELIVERED |
++----------+-------------+------------+--------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> INSERT INTO ORDER_ITEMS(ORDER_ID, PRODUCT_ID, QUANTITY, SUBTOTAL)VALUES
+    -> (1, 1, 1, 55000),
+    -> (2, 2, 2, 1598),
+    -> (3, 3, 3, 1797),
+    -> (4, 4, 1, 25000),
+    -> (5, 5, 2, 7000);
+Query OK, 5 rows affected (0.06 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM ORDER_ITEMS;
++---------------+----------+------------+----------+----------+
+| ORDER_ITEM_ID | ORDER_ID | PRODUCT_ID | QUANTITY | SUBTOTAL |
++---------------+----------+------------+----------+----------+
+|             1 |        1 |          1 |        1 | 55000.00 |
+|             2 |        2 |          2 |        2 |  1598.00 |
+|             3 |        3 |          3 |        3 |  1797.00 |
+|             4 |        4 |          4 |        1 | 25000.00 |
+|             5 |        5 |          5 |        2 |  7000.00 |
++---------------+----------+------------+----------+----------+
+5 rows in set (0.00 sec)
+
+mysql> INSERT INTO PAYMENTS(ORDER_ID, PAYMENT_DATE, PAYMENT_METHOD, PAYMENT_STATUS)VALUES
+    -> (1, '2026-11-20', 'CREDIT CARD', 'PAID'),
+    -> (2, '2026-11-22', 'UPI', 'PAID'),
+    -> (3, '2026-11-25', 'PAYPAL', 'PAID'),
+    -> (4, '2026-09-20', 'CREDIT CARD', 'FAILED'),
+    -> (5, '2026-11-28', 'UPI', 'PAID');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM PAYMENTS;
++------------+----------+--------------+----------------+----------------+
+| PAYMENT_ID | ORDER_ID | PAYMENT_DATE | PAYMENT_METHOD | PAYMENT_STATUS |
++------------+----------+--------------+----------------+----------------+
+|          1 |        1 | 2026-11-20   | CREDIT CARD    | PAID           |
+|          2 |        2 | 2026-11-22   | UPI            | PAID           |
+|          3 |        3 | 2026-11-25   | PAYPAL         | PAID           |
+|          4 |        4 | 2026-09-20   | CREDIT CARD    | FAILED         |
+|          5 |        5 | 2026-11-28   | UPI            | PAID           |
++------------+----------+--------------+----------------+----------------+
+5 rows in set (0.00 sec)
+
+mysql> INSERT INTO SHIPPING(ORDER_ID, SHIPPING_DATE, DELIVERY_DATE, SHIPPIPNG_STATUS)VALUES
+    -> (1, '2026-11-21', '2026-11-24', 'DELIVERED'),
+    -> (2, '2026-11-23', NULL, 'IN TRANSIT'),
+    -> (3, NULL, NULL, 'DISPATCHED'),
+    -> (4, NULL, NULL, 'DISPATCHED'),
+    -> (5, '2026-11-29', '2026-12-01', 'DELIVERED');
+Query OK, 5 rows affected (0.06 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM SHIPPING;
++-------------+----------+---------------+---------------+------------------+
+| SHIPPING_ID | ORDER_ID | SHIPPING_DATE | DELIVERY_DATE | SHIPPIPNG_STATUS |
++-------------+----------+---------------+---------------+------------------+
+|           1 |        1 | 2026-11-21    | 2026-11-24    | DELIVERED        |
+|           2 |        2 | 2026-11-23    | NULL          | IN TRANSIT       |
+|           3 |        3 | NULL          | NULL          | DISPATCHED       |
+|           4 |        4 | NULL          | NULL          | DISPATCHED       |
+|           5 |        5 | 2026-11-29    | 2026-12-01    | DELIVERED        |
++-------------+----------+---------------+---------------+------------------+
+5 rows in set (0.00 sec)
+
+mysql> -- TASK 1.2: UPDATE STOCK WHEN AN ORDER IS PLACED
+mysql> SELECT * FROM PRODUCTS;
++------------+-------------------------+-------------+----------+----------------+------------+
+| PRODUCT_ID | NAME                    | CATEGORY_ID | PRICE    | STOCK_QUANTITY | ADDED_DATE |
++------------+-------------------------+-------------+----------+----------------+------------+
+|          1 | Laptop                  |           1 | 55000.00 |             20 | 2026-01-10 |
+|          2 | T-Shirt                 |           2 |   799.00 |             50 | 2026-02-15 |
+|          3 | Python Programming Book |           3 |   599.00 |             30 | 2026-03-05 |
+|          4 | Washing Machine         |           4 | 25000.00 |             10 | 2026-04-12 |
+|          5 | Smart Watch             |           1 |  3500.00 |             25 | 2026-05-20 |
++------------+-------------------------+-------------+----------+----------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT *FROM ORDERS WHERE STATUS = 'CANCELLED' AND ORDER_DATE < DATE_SUB(CURDATE(), INTERVAL 30 DAY);
++----------+-------------+------------+--------------+-----------+
+| ORDER_ID | CUSTOMER_ID | ORDER_DATE | TOTAL_AMOUNT | STATUS    |
++----------+-------------+------------+--------------+-----------+
+|        4 |           1 | 2026-09-20 |     25000.00 | CANCELLED |
++----------+-------------+------------+--------------+-----------+
+1 row in set (0.05 sec)
+
+mysql> DELETE FROM ORDER_ITEMS WHERE ORDER_ID IN (
+    -> SELECT ORDER_ID FROM (
+    -> SELECT ORDER_ID FROM ORDERS WHERE STATUS = 'CANCELLED'
+    -> AND ORDER_DATE < DATE_SUB (CURDATE(), INTERVAL 30 DAY)
+    -> ) AS TEMP );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')
+) AS TEMP )' at line 4
+mysql> DELETE FROM ORDER_ITEMS WHERE ORDER_ID IN (
+    -> SELECT ORDER_ID FROM (
+    -> SELECT ORDER_ID FROM ORDERS WHERE STATUS = 'CANCELLED'
+    -> AND ORDER_DATE < DATE_SUB (CURDATE(), INTERVAL 30 DAY)
+    -> ) AS TEMP );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')
+) AS TEMP )' at line 4
+mysql> DELETE FROM ORDER_ITEMS WHERE ORDER_ID IN (
+    -> SELECT ORDER_ID FROM ORDERS WHERE STATUS = 'CANCELLED'
+    -> AND ORDER_DATE < DATE_SUB(CURDATE(), INTERVAL 30 DAY));
+Query OK, 1 row affected (0.06 sec)
+
+mysql> DELETE FROM ORDERS WHERE ORDER_ID = 4;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`exam`.`payments`, CONSTRAINT `payments_ibfk_1` FOREIGN KEY (`ORDER_ID`) REFERENCES `orders` (`ORDER_ID`))
+mysql> DELETE FROM PAYMENTS WHERE ORDER_ID = 4;
+Query OK, 1 row affected (0.09 sec)
+
+mysql> DELETE FROM SHIPPING WHERE ORDER_ID = 4;
+Query OK, 1 row affected (0.07 sec)
+
+mysql> DELETE FROM ORDERS WHERE ORDER_ID = 4;
+Query OK, 1 row affected (0.06 sec)
+
+mysql> SELECT * FROM ORDERS;
++----------+-------------+------------+--------------+-----------+
+| ORDER_ID | CUSTOMER_ID | ORDER_DATE | TOTAL_AMOUNT | STATUS    |
++----------+-------------+------------+--------------+-----------+
+|        1 |           1 | 2026-11-20 |     55000.00 | DELIVERED |
+|        2 |           1 | 2026-11-22 |      1598.00 | SHIPPED   |
+|        3 |           1 | 2026-11-25 |      1797.00 | PENDING   |
+|        5 |           2 | 2026-11-28 |      7000.00 | DELIVERED |
++----------+-------------+------------+--------------+-----------+
+4 rows in set (0.01 sec)
+
+mysql> SELECT * FROM ORDERS WHERE ORDER_DATE >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH);
++----------+-------------+------------+--------------+-----------+
+| ORDER_ID | CUSTOMER_ID | ORDER_DATE | TOTAL_AMOUNT | STATUS    |
++----------+-------------+------------+--------------+-----------+
+|        1 |           1 | 2026-11-20 |     55000.00 | DELIVERED |
+|        2 |           1 | 2026-11-22 |      1598.00 | SHIPPED   |
+|        3 |           1 | 2026-11-25 |      1797.00 | PENDING   |
+|        5 |           2 | 2026-11-28 |      7000.00 | DELIVERED |
++----------+-------------+------------+--------------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM PRODUCTS ORDER BY PRICE DESC LIMIT 5;
++------------+-------------------------+-------------+----------+----------------+------------+
+| PRODUCT_ID | NAME                    | CATEGORY_ID | PRICE    | STOCK_QUANTITY | ADDED_DATE |
++------------+-------------------------+-------------+----------+----------------+------------+
+|          1 | Laptop                  |           1 | 55000.00 |             19 | 2026-01-10 |
+|          4 | Washing Machine         |           4 | 25000.00 |             10 | 2026-04-12 |
+|          5 | Smart Watch             |           1 |  3500.00 |             25 | 2026-05-20 |
+|          2 | T-Shirt                 |           2 |   799.00 |             50 | 2026-02-15 |
+|          3 | Python Programming Book |           3 |   599.00 |             30 | 2026-03-05 |
++------------+-------------------------+-------------+----------+----------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT CUSTOMER_ID, COUNT(ORDER_ID) FROM ORDERS GROUP BY CUSTOMER_ID HAVING COUNT(ORDER_ID) > 3;
+Empty set (0.05 sec)
+
+mysql> SELECT * FROM ORDERS JOIN PAYMENTS
+    -> ON ORDERS.ORDER_ID = PAYMENTS.ORDER_ID
+    -> WHERE ORDERS.STATUS = 'PENDING'
+    -> AND PAYMENTS.PAYMENT_STATUS = 'PAID';
++----------+-------------+------------+--------------+---------+------------+----------+--------------+----------------+----------------+
+| ORDER_ID | CUSTOMER_ID | ORDER_DATE | TOTAL_AMOUNT | STATUS  | PAYMENT_ID | ORDER_ID | PAYMENT_DATE | PAYMENT_METHOD | PAYMENT_STATUS |
++----------+-------------+------------+--------------+---------+------------+----------+--------------+----------------+----------------+
+|        3 |           1 | 2026-11-25 |      1797.00 | PENDING |          3 |        3 | 2026-11-25   | PAYPAL         | PAID           |
++----------+-------------+------------+--------------+---------+------------+----------+--------------+----------------+----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM PRODUCTS WHERE NOT STOCK_QUANTITY = 0;
++------------+-------------------------+-------------+----------+----------------+------------+
+| PRODUCT_ID | NAME                    | CATEGORY_ID | PRICE    | STOCK_QUANTITY | ADDED_DATE |
++------------+-------------------------+-------------+----------+----------------+------------+
+|          1 | Laptop                  |           1 | 55000.00 |             19 | 2026-01-10 |
+|          2 | T-Shirt                 |           2 |   799.00 |             50 | 2026-02-15 |
+|          3 | Python Programming Book |           3 |   599.00 |             30 | 2026-03-05 |
+|          4 | Washing Machine         |           4 | 25000.00 |             10 | 2026-04-12 |
+|          5 | Smart Watch             |           1 |  3500.00 |             25 | 2026-05-20 |
++------------+-------------------------+-------------+----------+----------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM CUSTOMERS WHERE REGISTRATION_DATE >= '2023-01-01'
+    -> OR CUSTOMER_ID IN (
+    -> SELECT CUSTOMER_ID FROM ORDERS
+    -> GROUP BY CUSTOMER_ID HAVING SUM(TOTAL_AMOUNT) > 10000);
++-------------+--------------+-----------------+-------------+-----------+-------------------+
+| CUSTOMER_ID | NAME         | EMAIL           | PHONENUMBER | ADDRESS   | REGISTRATION_DATE |
++-------------+--------------+-----------------+-------------+-----------+-------------------+
+|           1 | Rahul Sharma | rahul@gmail.com | 9876543210  | Ahmedabad | 2023-05-10        |
+|           2 | Priya Patel  | priya@gmail.com | 9876543211  | Rajkot    | 2024-02-15        |
+|           4 | Neha Mehta   | neha@gmail.com  | 9876543213  | Vadodara  | 2025-01-12        |
+|           5 | Karan Joshi  | karan@gmail.com | 9876543214  | Junagadh  | 2026-03-18        |
++-------------+--------------+-----------------+-------------+-----------+-------------------+
+4 rows in set (0.09 sec)
+
+mysql> SELECT * FROM PRODUCTS ORDER BY PRICE DESC;
++------------+-------------------------+-------------+----------+----------------+------------+
+| PRODUCT_ID | NAME                    | CATEGORY_ID | PRICE    | STOCK_QUANTITY | ADDED_DATE |
++------------+-------------------------+-------------+----------+----------------+------------+
+|          1 | Laptop                  |           1 | 55000.00 |             19 | 2026-01-10 |
+|          4 | Washing Machine         |           4 | 25000.00 |             10 | 2026-04-12 |
+|          5 | Smart Watch             |           1 |  3500.00 |             25 | 2026-05-20 |
+|          2 | T-Shirt                 |           2 |   799.00 |             50 | 2026-02-15 |
+|          3 | Python Programming Book |           3 |   599.00 |             30 | 2026-03-05 |
++------------+-------------------------+-------------+----------+----------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT CUSTOMER_ID, COUNT(ORDER_ID) FROM ORDERS GROUP BY CUSTOMER_ID;
++-------------+-----------------+
+| CUSTOMER_ID | COUNT(ORDER_ID) |
++-------------+-----------------+
+|           1 |               3 |
+|           2 |               1 |
++-------------+-----------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT CATEGORIES.CATEGORY_NAME,
+    -> SUM(ORDER_ITEMS.SUBTOTAL) FROM CATEGORIES JOIN PRODUCTS
+    -> ON CATEGORIES.CATEGORY_ID = PRODUCTS.CATEGORY_ID
+    -> JOIN ORDER_ITEMS ON PRODUCTS.PRODUCT_ID = ORDER_ITEMS.PRODUCT_ID
+    -> GROUP BY CATEGORIES.CATEGORY_NAME;
++---------------+---------------------------+
+| CATEGORY_NAME | SUM(ORDER_ITEMS.SUBTOTAL) |
++---------------+---------------------------+
+| Electronics   |                  62000.00 |
+| Clothing      |                   1598.00 |
+| Books         |                   1797.00 |
++---------------+---------------------------+
+3 rows in set (0.01 sec)
+
+mysql> SELECT SUM(TOTAL_AMOUNT) FROM ORDERS;
++-------------------+
+| SUM(TOTAL_AMOUNT) |
++-------------------+
+|          65395.00 |
++-------------------+
+1 row in set (0.04 sec)
+
+mysql> SELECT PRODUCTS.NAME,SUM(ORDER_ITEMS.QUANTITY) FROM PRODUCTS
+    -> JOIN ORDER_ITEMS ON PRODUCTS.PRODUCT_ID = ORDER_ITEMS.PRODUCT_ID
+    -> GROUP BY PRODUCTS.PRODUCT_ID, PRODUCTS.NAME
+    -> ORDER BY SUM(ORDER_ITEMS.QUANTITY) DESC
+    -> LIMIT 1;
++-------------------------+---------------------------+
+| NAME                    | SUM(ORDER_ITEMS.QUANTITY) |
++-------------------------+---------------------------+
+| Python Programming Book |                         3 |
++-------------------------+---------------------------+
+1 row in set (0.04 sec)
+
+mysql> SELECT AVG(TOTAL_AMOUNT) FROM ORDERS;
++-------------------+
+| AVG(TOTAL_AMOUNT) |
++-------------------+
+|      16348.750000 |
++-------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT ORDERS.ORDER_ID,CUSTOMERS.NAME,PRODUCTS.NAME FROM ORDERS
+    -> JOIN CUSTOMERS ON ORDERS.CUSTOMER_ID = CUSTOMERS.CUSTOMER_ID
+    -> JOIN ORDER_ITEMS ON ORDERS.ORDER_ID = ORDER_ITEMS.ORDER_ID
+    -> JOIN PRODUCTS ON ORDER_ITEMS.PRODUCT_ID = PRODUCTS.PRODUCT_ID;
++----------+--------------+-------------------------+
+| ORDER_ID | NAME         | NAME                    |
++----------+--------------+-------------------------+
+|        1 | Rahul Sharma | Laptop                  |
+|        2 | Rahul Sharma | T-Shirt                 |
+|        3 | Rahul Sharma | Python Programming Book |
+|        5 | Priya Patel  | Smart Watch             |
++----------+--------------+-------------------------+
+4 rows in set (0.01 sec)
+
+mysql> DESC PAYMENTS;
++----------------+------------------------------------+------+-----+---------+----------------+
+| Field          | Type                               | Null | Key | Default | Extra          |
++----------------+------------------------------------+------+-----+---------+----------------+
+| PAYMENT_ID     | int                                | NO   | PRI | NULL    | auto_increment |
+| ORDER_ID       | int                                | YES  | MUL | NULL    |                |
+| PAYMENT_DATE   | date                               | YES  |     | NULL    |                |
+| PAYMENT_METHOD | enum('CREDIT CARD','PAYPAL','UPI') | YES  |     | NULL    |                |
+| PAYMENT_STATUS | enum('PAID','PENDING','FAILED')    | YES  |     | NULL    |                |
++----------------+------------------------------------+------+-----+---------+----------------+
+5 rows in set (0.06 sec)
+
+mysql> SELECT PRODUCTS.NAME, CATEGORIES.CATEGORY_NAME FROM PRODUCTS INNER JOIN CATEGORIES ON PRODUCTS.CATEGORY_ID = CATEGORIES.CATEGORY_ID;
++-------------------------+-----------------+
+| NAME                    | CATEGORY_NAME   |
++-------------------------+-----------------+
+| Laptop                  | Electronics     |
+| T-Shirt                 | Clothing        |
+| Python Programming Book | Books           |
+| Washing Machine         | Home Appliances |
+| Smart Watch             | Electronics     |
++-------------------------+-----------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT ORDERS.ORDER_ID,CUSTOMERS.NAME,ORDERS.ORDER_DATE,ORDERS.TOTAL_AMOUNT FROM CUSTOMERS LEFT JOIN ORDERS ON CUSTOMERS.CUSTOMER_ID = ORDERS.CUSTOMER_ID;
++----------+--------------+------------+--------------+
+| ORDER_ID | NAME         | ORDER_DATE | TOTAL_AMOUNT |
++----------+--------------+------------+--------------+
+|        3 | Rahul Sharma | 2026-11-25 |      1797.00 |
+|        2 | Rahul Sharma | 2026-11-22 |      1598.00 |
+|        1 | Rahul Sharma | 2026-11-20 |     55000.00 |
+|        5 | Priya Patel  | 2026-11-28 |      7000.00 |
+|     NULL | Amit Shah    | NULL       |         NULL |
+|     NULL | Neha Mehta   | NULL       |         NULL |
+|     NULL | Karan Joshi  | NULL       |         NULL |
++----------+--------------+------------+--------------+
+7 rows in set (0.01 sec)
+
+mysql> SELECT ORDERS.ORDER_ID,SHIPPING.SHIPPIPNG_STATUS FROM SHIPPING RIGHT JOIN ORDERS ON SHIPPING.ORDER_ID = ORDERS.ORDER_ID WHERE SHIPPING.SHIPPING_ID IS NULL;
+Empty set (0.00 sec)
+
+mysql> SELECT CUSTOMERS.CUSTOMER_ID,CUSTOMERS.NAME FROM CUSTOMERS LEFT JOIN ORDERS ON CUSTOMERS.CUSTOMER_ID = ORDERS.CUSTOMER_ID WHERE ORDERS.ORDER_ID IS NULL;
++-------------+-------------+
+| CUSTOMER_ID | NAME        |
++-------------+-------------+
+|           3 | Amit Shah   |
+|           4 | Neha Mehta  |
+|           5 | Karan Joshi |
++-------------+-------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM ORDERS WHERE CUSTOMER_ID IN (
+    -> SELECT CUSTOMER_ID FROM CUSTOMERS WHERE REGISTRATION_DATE >= '2023-01-01');
++----------+-------------+------------+--------------+-----------+
+| ORDER_ID | CUSTOMER_ID | ORDER_DATE | TOTAL_AMOUNT | STATUS    |
++----------+-------------+------------+--------------+-----------+
+|        1 |           1 | 2026-11-20 |     55000.00 | DELIVERED |
+|        2 |           1 | 2026-11-22 |      1598.00 | SHIPPED   |
+|        3 |           1 | 2026-11-25 |      1797.00 | PENDING   |
+|        5 |           2 | 2026-11-28 |      7000.00 | DELIVERED |
++----------+-------------+------------+--------------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT CUSTOMERS.NAME,SUM(ORDERS.TOTAL_AMOUNT) FROM CUSTOMERS
+    -> JOIN ORDERS ON CUSTOMERS.CUSTOMER_ID = ORDERS.CUSTOMER_ID
+    -> GROUP BY CUSTOMERS.CUSTOMER_ID, CUSTOMERS.NAME
+    -> ORDER BY SUM(ORDERS.TOTAL_AMOUNT) DESC
+    -> LIMIT 1;
++--------------+--------------------------+
+| NAME         | SUM(ORDERS.TOTAL_AMOUNT) |
++--------------+--------------------------+
+| Rahul Sharma |                 58395.00 |
++--------------+--------------------------+
+1 row in set (0.05 sec)
+
+mysql> SELECT * FROM PRODUCTS WHERE PRODUCT_ID NOT IN (SELECT PRODUCT_ID FROM ORDER_ITEMS);
++------------+-----------------+-------------+----------+----------------+------------+
+| PRODUCT_ID | NAME            | CATEGORY_ID | PRICE    | STOCK_QUANTITY | ADDED_DATE |
++------------+-----------------+-------------+----------+----------------+------------+
+|          4 | Washing Machine |           4 | 25000.00 |             10 | 2026-04-12 |
++------------+-----------------+-------------+----------+----------------+------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MONTH(ORDER_DATE),COUNT(ORDER_ID) FROM ORDERS GROUP BY MONTH(ORDER_DATE);
++-------------------+-----------------+
+| MONTH(ORDER_DATE) | COUNT(ORDER_ID) |
++-------------------+-----------------+
+|                11 |               4 |
++-------------------+-----------------+
+1 row in set (0.05 sec)
+
+mysql> SELECT ORDER_ID, DATEDIFF(DELIVERY_DATE, SHIPPING_DATE) FROM SHIPPING;
++----------+----------------------------------------+
+| ORDER_ID | DATEDIFF(DELIVERY_DATE, SHIPPING_DATE) |
++----------+----------------------------------------+
+|        1 |                                      3 |
+|        2 |                                   NULL |
+|        3 |                                   NULL |
+|        5 |                                      2 |
++----------+----------------------------------------+
+4 rows in set (0.05 sec)
+
+mysql> SELECT ORDER_ID,DATE_FORMAT(ORDER_DATE, '%d-%m-%Y') FROM ORDERS;
++----------+-------------------------------------+
+| ORDER_ID | DATE_FORMAT(ORDER_DATE, '%d-%m-%Y') |
++----------+-------------------------------------+
+|        1 | 20-11-2026                          |
+|        2 | 22-11-2026                          |
+|        3 | 25-11-2026                          |
+|        5 | 28-11-2026                          |
++----------+-------------------------------------+
+4 rows in set (0.05 sec)
+
+mysql> UPDATE PRODUCTS SET NAME = UPPER(NAME);
+Query OK, 5 rows affected (0.06 sec)
+Rows matched: 5  Changed: 5  Warnings: 0
+
+mysql> UPDATE CUSTOMERS SET NAME = TRIM(NAME);
+Query OK, 0 rows affected (0.05 sec)
+Rows matched: 5  Changed: 0  Warnings: 0
+
+mysql> UPDATE CUSTOMERS SET EMAIL = 'Not Provided' WHERE EMAIL IS NULL OR EMAIL = '';
+Query OK, 0 rows affected (0.01 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> SELECT CUSTOMER_ID,NAME,TOTAL_SPENDING,RANK() OVER (ORDER BY TOTAL_SPENDING DESC) AS CUSTOMER_RANK FROM (
+    -> SELECT CUSTOMERS.CUSTOMER_ID,CUSTOMERS.NAME,SUM(ORDERS.TOTAL_AMOUNT) AS TOTAL_SPENDING FROM CUSTOMERS
+    -> LEFT JOIN ORDERS ON CUSTOMERS.CUSTOMER_ID = ORDERS.CUSTOMER_ID
+    -> GROUP BY CUSTOMERS.CUSTOMER_ID, CUSTOMERS.NAME) AS CUSTOMER_DATA;
++-------------+--------------+----------------+---------------+
+| CUSTOMER_ID | NAME         | TOTAL_SPENDING | CUSTOMER_RANK |
++-------------+--------------+----------------+---------------+
+|           1 | Rahul Sharma |       58395.00 |             1 |
+|           2 | Priya Patel  |        7000.00 |             2 |
+|           3 | Amit Shah    |           NULL |             3 |
+|           4 | Neha Mehta   |           NULL |             3 |
+|           5 | Karan Joshi  |           NULL |             3 |
++-------------+--------------+----------------+---------------+
+5 rows in set (0.05 sec)
+
+mysql> SELECT ORDER_MONTH,MONTHLY_REVENUE,SUM(MONTHLY_REVENUE) OVER (
+    -> ORDER BY ORDER_MONTH) AS CUMULATIVE_REVENUE FROM (
+    -> SELECT DATE_FORMAT(ORDER_DATE, '%Y-%m') AS ORDER_MONTH,
+    -> SUM(TOTAL_AMOUNT) AS MONTHLY_REVENUE FROM ORDERS
+    -> GROUP BY DATE_FORMAT(ORDER_DATE, '%Y-%m')) AS MONTH_DATA;
++-------------+-----------------+--------------------+
+| ORDER_MONTH | MONTHLY_REVENUE | CUMULATIVE_REVENUE |
++-------------+-----------------+--------------------+
+| 2026-11     |        65395.00 |           65395.00 |
++-------------+-----------------+--------------------+
+1 row in set (0.01 sec)
+
+mysql> SELECT ORDER_ID,ORDER_DATE,TOTAL_AMOUNT,COUNT(*) OVER (
+    -> ORDER BY ORDER_DATE, ORDER_ID) AS RUNNING_TOTAL FROM ORDERS;
++----------+------------+--------------+---------------+
+| ORDER_ID | ORDER_DATE | TOTAL_AMOUNT | RUNNING_TOTAL |
++----------+------------+--------------+---------------+
+|        1 | 2026-11-20 |     55000.00 |             1 |
+|        2 | 2026-11-22 |      1598.00 |             2 |
+|        3 | 2026-11-25 |      1797.00 |             3 |
+|        5 | 2026-11-28 |      7000.00 |             4 |
++----------+------------+--------------+---------------+
+4 rows in set (0.04 sec)
+
+mysql> SELECT CUSTOMERS.NAME,SUM(ORDERS.TOTAL_AMOUNT) AS TOTAL_SPENT,
+    -> CASE
+    -> WHEN SUM(ORDERS.TOTAL_AMOUNT) > 50000 THEN 'Gold'    WHEN SUM(ORDERS.TOTAL_AMOUNT) BETWEEN 20000 AND 50000 THEN 'Silver'    ELSE 'Bronze'
+    -> END AS Loyalty_StatusFROM CUSTOMERS
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'CUSTOMERS' at line 4
+mysql> SELECT CUSTOMERS.NAME,SUM(ORDERS.TOTAL_AMOUNT) AS TOTAL_SPENT,
+    -> CASE
+    -> WHEN SUM(ORDERS.TOTAL_AMOUNT) > 50000 THEN 'Gold'
+    -> WHEN SUM(ORDERS.TOTAL_AMOUNT) BETWEEN 20000 AND 50000 THEN 'Silver'
+    -> ELSE 'Bronze'
+    -> END AS Loyalty_Status FROM CUSTOMERS
+    -> LEFT JOIN ORDERS
+    -> ON CUSTOMERS.CUSTOMER_ID = ORDERS.CUSTOMER_ID
+    -> GROUP BY CUSTOMERS.CUSTOMER_ID, CUSTOMERS.NAME;
++--------------+-------------+----------------+
+| NAME         | TOTAL_SPENT | Loyalty_Status |
++--------------+-------------+----------------+
+| Rahul Sharma |    58395.00 | Gold           |
+| Priya Patel  |     7000.00 | Bronze         |
+| Amit Shah    |        NULL | Bronze         |
+| Neha Mehta   |        NULL | Bronze         |
+| Karan Joshi  |        NULL | Bronze         |
++--------------+-------------+----------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT PRODUCTS.NAME,COALESCE(SUM(ORDER_ITEMS.QUANTITY), 0) AS TOTAL_SOLD,
+    -> CASE
+    -> WHEN COALESCE(SUM(ORDER_ITEMS.QUANTITY), 0) > 500
+    -> THEN 'Best Seller'
+    -> WHEN COALESCE(SUM(ORDER_ITEMS.QUANTITY), 0) BETWEEN 200 AND 500
+    -> THEN 'Popular'
+    -> ELSE 'Regular'
+    -> END AS PRODUCT_CATEGORY FROM PRODUCTS
+    -> LEFT JOIN ORDER_ITEMS
+    -> ON PRODUCTS.PRODUCT_ID = ORDER_ITEMS.PRODUCT_ID
+    -> GROUP BY PRODUCTS.PRODUCT_ID, PRODUCTS.NAME;
++-------------------------+------------+------------------+
+| NAME                    | TOTAL_SOLD | PRODUCT_CATEGORY |
++-------------------------+------------+------------------+
+| LAPTOP                  |          1 | Regular          |
+| T-SHIRT                 |          2 | Regular          |
+| PYTHON PROGRAMMING BOOK |          3 | Regular          |
+| WASHING MACHINE         |          0 | Regular          |
+| SMART WATCH             |          2 | Regular          |
++-------------------------+------------+------------------+
+5 rows in set (0.00 sec)
+
+mysql>
